@@ -1704,29 +1704,31 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@datadog/flagging-core@npm:1.1.0":
-  version: 1.1.0
-  resolution: "@datadog/flagging-core@npm:1.1.0"
+"@datadog/flagging-core@npm:0.2.0":
+  version: 0.2.0
+  resolution: "@datadog/flagging-core@npm:0.2.0"
   dependencies:
     spark-md5: ^3.0.2
-  checksum: 5d9cf6277bede63ca9c9f5045eb7a1149016ab2ed3ffd06378a30c30e1e1020a01c11333efc6b603798c05e49716c822a7f945a70a110ded6dcd8ae291b4915d
+  peerDependencies:
+    "@openfeature/core": ^1.8.1
+  checksum: ef622e37d11e7f3aa973089e8013b41effd8f71aba739757144c29d36b267ff98598bafd0bfc0d3d2ce86f92d7b018fc346501f780500d8794444101ac3be60b
   languageName: node
   linkType: hard
 
-"@datadog/libdatadog@npm:0.8.1":
-  version: 0.8.1
-  resolution: "@datadog/libdatadog@npm:0.8.1"
-  checksum: ed224433ded989c1deebe1877e9671e2cb0043c398ac64aa30abcb94abfc91cf8c39c9309fab0f6198f7d1c5fea72b314a84bf8a3b60fcc8d0c7e1364785538b
+"@datadog/libdatadog@npm:0.7.0":
+  version: 0.7.0
+  resolution: "@datadog/libdatadog@npm:0.7.0"
+  checksum: 3a9465d90a2c864001dfe20af3f8c5eaf08a863a6d882936e45d8994ef6656fa403b43e531f42b1d8bd23f4c2fd2eb4b58b110c3b5d01b26d0d789febfae3b92
   languageName: node
   linkType: hard
 
-"@datadog/native-appsec@npm:11.0.1":
-  version: 11.0.1
-  resolution: "@datadog/native-appsec@npm:11.0.1"
+"@datadog/native-appsec@npm:10.3.0":
+  version: 10.3.0
+  resolution: "@datadog/native-appsec@npm:10.3.0"
   dependencies:
     node-gyp: latest
     node-gyp-build: ^3.9.0
-  checksum: db8784389c634542f737ba2971001afc257009bac99706d501d4542f7dcebdf4999eca4a4edd4c8038085efbe81e0e9a052fe296fb9584cbe2a30043c05284d0
+  checksum: fc80253ec97df4f4d3d3928e47d81eec6081f708aa7fd869bb18aa8290dd321225d86c8b7d41afbd5148a3f22ff3daf26e3e1b0783b60063c432fcb22b463505
   languageName: node
   linkType: hard
 
@@ -1751,23 +1753,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@datadog/openfeature-node-server@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "@datadog/openfeature-node-server@npm:1.1.0"
+"@datadog/openfeature-node-server@npm:^0.2.0":
+  version: 0.2.0
+  resolution: "@datadog/openfeature-node-server@npm:0.2.0"
   dependencies:
-    "@datadog/flagging-core": 1.1.0
+    "@datadog/flagging-core": 0.2.0
+    "@openfeature/server-sdk": ~1.18.0
   peerDependencies:
-    "@openfeature/server-sdk": ">=1.15.0 <2.0.0"
-  peerDependenciesMeta:
-    "@openfeature/server-sdk":
-      optional: true
-  checksum: 5c1d67294b256d7781b5a7013716a800a9ef7dd3a73cdc6d4d6f405cc11c6ae27207cefbfc6e86f57db8ae7ddae24be5a1358a03f6ba87da94da8fba1db72820
+    "@openfeature/server-sdk": ~1.18.0
+  checksum: 55afc46a7c5f9dc7b494ee379c14d4cabe198cbbe09d09053b6d60ffd67933ff3ebf8b53292f2ca1c7562deed0b4d2378db092b24f4c39d700817f95b39e95bf
   languageName: node
   linkType: hard
 
-"@datadog/pprof@npm:5.13.4":
-  version: 5.13.4
-  resolution: "@datadog/pprof@npm:5.13.4"
+"@datadog/pprof@npm:5.12.0":
+  version: 5.12.0
+  resolution: "@datadog/pprof@npm:5.12.0"
   dependencies:
     delay: ^5.0.0
     node-gyp: latest
@@ -1775,7 +1775,7 @@ __metadata:
     p-limit: ^3.1.0
     pprof-format: ^2.2.1
     source-map: ^0.7.4
-  checksum: f21fd0731df16aa2be852fa930786c3dfea17013eb89e5cfcc77ae850d1e59273f29728d2ee4c24fcf6e058a12466d040ac114ea1bcca92e739fab663e8708c8
+  checksum: c7bdea885a3cb41ce562249927e9d160b08900ee34306390ef418bdf3b83f05e9e2645c719a88d8836beb6a0c85c1249f678bb0fb1fdb8cdef7b5a78ffde4604
   languageName: node
   linkType: hard
 
@@ -1897,16 +1897,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@emnapi/core@npm:^1.7.1":
-  version: 1.9.0
-  resolution: "@emnapi/core@npm:1.9.0"
-  dependencies:
-    "@emnapi/wasi-threads": 1.2.0
-    tslib: ^2.4.0
-  checksum: 4d6c93e886b426ab0308347dc052627161fb385a2cb3fc6c8fd6ee9ba7642f5b6fc703344d0d0b6ed27a98584b7d07ef9e7d97a361c79f0e91245c222b4579fb
-  languageName: node
-  linkType: hard
-
 "@emnapi/runtime@npm:^1.4.3":
   version: 1.5.0
   resolution: "@emnapi/runtime@npm:1.5.0"
@@ -1925,30 +1915,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@emnapi/runtime@npm:^1.7.1":
-  version: 1.9.0
-  resolution: "@emnapi/runtime@npm:1.9.0"
-  dependencies:
-    tslib: ^2.4.0
-  checksum: 94c1ed9ffbf3fa13b9f83c7f0fa8609189f51141dad223ed0ce272dab044ac913f1eadf48705f187477e72fe87b72b8593a8122088119be234d49a605103c314
-  languageName: node
-  linkType: hard
-
 "@emnapi/wasi-threads@npm:1.1.0":
   version: 1.1.0
   resolution: "@emnapi/wasi-threads@npm:1.1.0"
   dependencies:
     tslib: ^2.4.0
   checksum: 6cffe35f3e407ae26236092991786db5968b4265e6e55f4664bf6f2ce0508e2a02a44ce6ebb16f2acd2f6589efb293f4f9d09cc9fbf80c00fc1a203accc94196
-  languageName: node
-  linkType: hard
-
-"@emnapi/wasi-threads@npm:1.2.0":
-  version: 1.2.0
-  resolution: "@emnapi/wasi-threads@npm:1.2.0"
-  dependencies:
-    tslib: ^2.4.0
-  checksum: dd780c4dca89aa042132b2e90a079a6b219dfc99f9f5a36e4e93a3e48fdc5243c9cc8fb0a38ce954448b1ee4d4f8656ce752e812026bfd8f4ad8aa7187ceff7e
   languageName: node
   linkType: hard
 
@@ -3212,17 +3184,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@napi-rs/wasm-runtime@npm:^1.1.1":
-  version: 1.1.1
-  resolution: "@napi-rs/wasm-runtime@npm:1.1.1"
-  dependencies:
-    "@emnapi/core": ^1.7.1
-    "@emnapi/runtime": ^1.7.1
-    "@tybys/wasm-util": ^0.10.1
-  checksum: 22db9ad68e1d34351e1c0165489200584ab1cb0db866d360eca1c4213cd63169b153d179fe5ea4cbda849a252d20c4b01e56106285e7da8e4a56a4df92318ee7
-  languageName: node
-  linkType: hard
-
 "@next/env@npm:15.5.12":
   version: 15.5.12
   resolution: "@next/env@npm:15.5.12"
@@ -3626,6 +3587,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@openfeature/core@npm:^1.9.0":
+  version: 1.9.1
+  resolution: "@openfeature/core@npm:1.9.1"
+  checksum: e69eef52e5467eec5376847f1dd60737610d4e52e592e3957db210efb8d84c6c71d60604a0de14c148687e1caebb6981a85eb18fbf70c92c9d5177f7c76ff047
+  languageName: node
+  linkType: hard
+
+"@openfeature/server-sdk@npm:~1.18.0":
+  version: 1.18.0
+  resolution: "@openfeature/server-sdk@npm:1.18.0"
+  peerDependencies:
+    "@openfeature/core": ^1.7.0
+  checksum: 32ea360b173069077e303c564b839f37c4048c032edab71a4e0f3b406bef002da985ceb13da2ea107953f3cbe1b79f372017c9c413a9d6c151ed14791571ab96
+  languageName: node
+  linkType: hard
+
 "@opentelemetry/api-logs@npm:<1.0.0":
   version: 0.208.0
   resolution: "@opentelemetry/api-logs@npm:0.208.0"
@@ -3639,155 +3616,6 @@ __metadata:
   version: 1.9.0
   resolution: "@opentelemetry/api@npm:1.9.0"
   checksum: 9e88e59d53ced668f3daaecfd721071c5b85a67dd386f1c6f051d1be54375d850016c881f656ffbe9a03bedae85f7e89c2f2b635313f9c9b195ad033cdc31020
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-android-arm-eabi@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-android-arm-eabi@npm:0.115.0"
-  conditions: os=android & cpu=arm
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-android-arm64@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-android-arm64@npm:0.115.0"
-  conditions: os=android & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-darwin-arm64@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-darwin-arm64@npm:0.115.0"
-  conditions: os=darwin & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-darwin-x64@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-darwin-x64@npm:0.115.0"
-  conditions: os=darwin & cpu=x64
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-freebsd-x64@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-freebsd-x64@npm:0.115.0"
-  conditions: os=freebsd & cpu=x64
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-linux-arm-gnueabihf@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-linux-arm-gnueabihf@npm:0.115.0"
-  conditions: os=linux & cpu=arm
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-linux-arm-musleabihf@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-linux-arm-musleabihf@npm:0.115.0"
-  conditions: os=linux & cpu=arm
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-linux-arm64-gnu@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-linux-arm64-gnu@npm:0.115.0"
-  conditions: os=linux & cpu=arm64 & libc=glibc
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-linux-arm64-musl@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-linux-arm64-musl@npm:0.115.0"
-  conditions: os=linux & cpu=arm64 & libc=musl
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-linux-ppc64-gnu@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-linux-ppc64-gnu@npm:0.115.0"
-  conditions: os=linux & cpu=ppc64 & libc=glibc
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-linux-riscv64-gnu@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-linux-riscv64-gnu@npm:0.115.0"
-  conditions: os=linux & cpu=riscv64 & libc=glibc
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-linux-riscv64-musl@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-linux-riscv64-musl@npm:0.115.0"
-  conditions: os=linux & cpu=riscv64 & libc=musl
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-linux-s390x-gnu@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-linux-s390x-gnu@npm:0.115.0"
-  conditions: os=linux & cpu=s390x & libc=glibc
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-linux-x64-gnu@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-linux-x64-gnu@npm:0.115.0"
-  conditions: os=linux & cpu=x64 & libc=glibc
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-linux-x64-musl@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-linux-x64-musl@npm:0.115.0"
-  conditions: os=linux & cpu=x64 & libc=musl
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-openharmony-arm64@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-openharmony-arm64@npm:0.115.0"
-  conditions: os=openharmony & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-wasm32-wasi@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-wasm32-wasi@npm:0.115.0"
-  dependencies:
-    "@napi-rs/wasm-runtime": ^1.1.1
-  conditions: cpu=wasm32
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-win32-arm64-msvc@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-win32-arm64-msvc@npm:0.115.0"
-  conditions: os=win32 & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-win32-ia32-msvc@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-win32-ia32-msvc@npm:0.115.0"
-  conditions: os=win32 & cpu=ia32
-  languageName: node
-  linkType: hard
-
-"@oxc-parser/binding-win32-x64-msvc@npm:0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-parser/binding-win32-x64-msvc@npm:0.115.0"
-  conditions: os=win32 & cpu=x64
-  languageName: node
-  linkType: hard
-
-"@oxc-project/types@npm:^0.115.0":
-  version: 0.115.0
-  resolution: "@oxc-project/types@npm:0.115.0"
-  checksum: 17187145998a72f0df956eca9ba38ba38044de93d746254bcc2eb8ac1970a76863406d40ba9ad03f2facfeb196531a7a3add068fda7f12a2b97add89c0acd291
   languageName: node
   linkType: hard
 
@@ -4616,15 +4444,6 @@ __metadata:
   dependencies:
     tslib: ^2.4.0
   checksum: c3034e0535b91f28dc74c72fc538f353cda0fa9107bb313e8b89f101402b7dc8e400442d07560775cdd7cb63d33549867ed776372fbaa41dc68bcd108e5cff8a
-  languageName: node
-  linkType: hard
-
-"@tybys/wasm-util@npm:^0.10.1":
-  version: 0.10.1
-  resolution: "@tybys/wasm-util@npm:0.10.1"
-  dependencies:
-    tslib: ^2.4.0
-  checksum: b8b281ffa9cd01cb6d45a4dddca2e28fd0cb6ad67cf091ba4a73ac87c0d6bd6ce188c332c489e87c20b0750b0b6fe3b99e30e1cd2227ec16da692f51c778944e
   languageName: node
   linkType: hard
 
@@ -5678,7 +5497,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"acorn@npm:^8.15.0":
+"acorn@npm:^8.14.0, acorn@npm:^8.15.0":
   version: 8.15.0
   resolution: "acorn@npm:8.15.0"
   bin:
@@ -6726,17 +6545,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"cjs-module-lexer@npm:^1.2.2":
+  version: 1.4.3
+  resolution: "cjs-module-lexer@npm:1.4.3"
+  checksum: 221a1661a9ff4944b472c85ac7cd5029b2f2dc7f6c5f4ecf887f261503611110b43a48acb6c07f8f04109c772d1637fdb20b31252bf27058f35aa97bf5ad8b12
+  languageName: node
+  linkType: hard
+
 "cjs-module-lexer@npm:^2.1.0":
   version: 2.1.0
   resolution: "cjs-module-lexer@npm:2.1.0"
   checksum: beeece5cfc4fd77f5c41c30c3942f6219be5bf9f323148a5e52a87414bf35017e2a0aec5d8e25e694af26f05ff833515ccae6dbe1316e4cd44b4c38f11ba949e
-  languageName: node
-  linkType: hard
-
-"cjs-module-lexer@npm:^2.2.0":
-  version: 2.2.0
-  resolution: "cjs-module-lexer@npm:2.2.0"
-  checksum: 3179fdc21698574be988d505f747f765f10f6faa558e3f1bb90c9a48b1dbc6748dffa738706c6a9d07f676abaf460f7ddbd18c97322e002f183e9af7b518aa15
   languageName: node
   linkType: hard
 
@@ -7275,22 +7094,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dd-trace@npm:^5.89.0":
-  version: 5.89.0
-  resolution: "dd-trace@npm:5.89.0"
+"dd-trace@npm:^5.81.0":
+  version: 5.81.0
+  resolution: "dd-trace@npm:5.81.0"
   dependencies:
-    "@datadog/libdatadog": 0.8.1
-    "@datadog/native-appsec": 11.0.1
+    "@datadog/libdatadog": 0.7.0
+    "@datadog/native-appsec": 10.3.0
     "@datadog/native-iast-taint-tracking": 4.1.0
     "@datadog/native-metrics": 3.1.1
-    "@datadog/openfeature-node-server": ^1.1.0
-    "@datadog/pprof": 5.13.4
+    "@datadog/openfeature-node-server": ^0.2.0
+    "@datadog/pprof": 5.12.0
     "@datadog/wasm-js-rewriter": 5.0.1
     "@opentelemetry/api": ">=1.0.0 <1.10.0"
     "@opentelemetry/api-logs": <1.0.0
     dc-polyfill: ^0.1.10
-    import-in-the-middle: ^3.0.0
-    oxc-parser: ^0.115.0
+    import-in-the-middle: ^1.14.2
   dependenciesMeta:
     "@datadog/libdatadog":
       optional: true
@@ -7310,9 +7128,7 @@ __metadata:
       optional: true
     "@opentelemetry/api-logs":
       optional: true
-    oxc-parser:
-      optional: true
-  checksum: c0350d4ef7c056462060aa47a620c2e2656e78e92abcabe79aa2a9f01e456d171d7bc8433d718a274c5f8c4580c444484234e4fa3a72649899ffd605e64a719b
+  checksum: 287df3ffc4eccef994ba940ce0a1d5ff6b944237639a1315286e163526afc8b1023b6f82adc8329c8df3f89b3087db8dbd440f0917875d458a88422f7b01ac97
   languageName: node
   linkType: hard
 
@@ -10011,15 +9827,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"import-in-the-middle@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "import-in-the-middle@npm:3.0.0"
+"import-in-the-middle@npm:^1.14.2":
+  version: 1.14.2
+  resolution: "import-in-the-middle@npm:1.14.2"
   dependencies:
-    acorn: ^8.15.0
+    acorn: ^8.14.0
     acorn-import-attributes: ^1.9.5
-    cjs-module-lexer: ^2.2.0
-    module-details-from-path: ^1.0.4
-  checksum: 175d1a09ceacc1b5855b1fe30746be7faf8029c53f85a4c28cc221f6ebe51a19f2c3694c279bde22322234e21e096de6c683c9caac901f1f38d8e48b3164002e
+    cjs-module-lexer: ^1.2.2
+    module-details-from-path: ^1.0.3
+  checksum: afa323d909f252e35ba8caa10db7f9c6cac84aa7a1f885c933a1e93b0c736eff866fb43f9c8ee7516aa8bc507a7d4d4c7fac6ff74088252141a44cb153aeefaa
   languageName: node
   linkType: hard
 
@@ -12262,7 +12078,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"module-details-from-path@npm:^1.0.3, module-details-from-path@npm:^1.0.4":
+"module-details-from-path@npm:^1.0.3":
   version: 1.0.4
   resolution: "module-details-from-path@npm:1.0.4"
   checksum: 2ebfada5358492f6ab496b70f70a1042f2ee7a4c79d29467f59ed6704f741fb4461d7cecb5082144ed39a05fec4d19e9ff38b731c76228151be97227240a05b2
@@ -12434,7 +12250,7 @@ __metadata:
     commander: ^14.0.3
     date-fns: ^4.1.0
     date-fns-tz: ^3.2.0
-    dd-trace: ^5.89.0
+    dd-trace: ^5.81.0
     debug: ^4.4.3
     deepmerge: ^4.2.2
     drupal-jsonapi-params: ^3.0.0
@@ -12970,76 +12786,6 @@ __metadata:
     object-keys: ^1.1.1
     safe-push-apply: ^1.0.0
   checksum: cc9dd7d85c4ccfbe8109fce307d581ac7ede7b26de892b537873fbce2dc6a206d89aea0630dbb98e47ce0873517cefeaa7be15fcf94aaf4764a3b34b474a5b61
-  languageName: node
-  linkType: hard
-
-"oxc-parser@npm:^0.115.0":
-  version: 0.115.0
-  resolution: "oxc-parser@npm:0.115.0"
-  dependencies:
-    "@oxc-parser/binding-android-arm-eabi": 0.115.0
-    "@oxc-parser/binding-android-arm64": 0.115.0
-    "@oxc-parser/binding-darwin-arm64": 0.115.0
-    "@oxc-parser/binding-darwin-x64": 0.115.0
-    "@oxc-parser/binding-freebsd-x64": 0.115.0
-    "@oxc-parser/binding-linux-arm-gnueabihf": 0.115.0
-    "@oxc-parser/binding-linux-arm-musleabihf": 0.115.0
-    "@oxc-parser/binding-linux-arm64-gnu": 0.115.0
-    "@oxc-parser/binding-linux-arm64-musl": 0.115.0
-    "@oxc-parser/binding-linux-ppc64-gnu": 0.115.0
-    "@oxc-parser/binding-linux-riscv64-gnu": 0.115.0
-    "@oxc-parser/binding-linux-riscv64-musl": 0.115.0
-    "@oxc-parser/binding-linux-s390x-gnu": 0.115.0
-    "@oxc-parser/binding-linux-x64-gnu": 0.115.0
-    "@oxc-parser/binding-linux-x64-musl": 0.115.0
-    "@oxc-parser/binding-openharmony-arm64": 0.115.0
-    "@oxc-parser/binding-wasm32-wasi": 0.115.0
-    "@oxc-parser/binding-win32-arm64-msvc": 0.115.0
-    "@oxc-parser/binding-win32-ia32-msvc": 0.115.0
-    "@oxc-parser/binding-win32-x64-msvc": 0.115.0
-    "@oxc-project/types": ^0.115.0
-  dependenciesMeta:
-    "@oxc-parser/binding-android-arm-eabi":
-      optional: true
-    "@oxc-parser/binding-android-arm64":
-      optional: true
-    "@oxc-parser/binding-darwin-arm64":
-      optional: true
-    "@oxc-parser/binding-darwin-x64":
-      optional: true
-    "@oxc-parser/binding-freebsd-x64":
-      optional: true
-    "@oxc-parser/binding-linux-arm-gnueabihf":
-      optional: true
-    "@oxc-parser/binding-linux-arm-musleabihf":
-      optional: true
-    "@oxc-parser/binding-linux-arm64-gnu":
-      optional: true
-    "@oxc-parser/binding-linux-arm64-musl":
-      optional: true
-    "@oxc-parser/binding-linux-ppc64-gnu":
-      optional: true
-    "@oxc-parser/binding-linux-riscv64-gnu":
-      optional: true
-    "@oxc-parser/binding-linux-riscv64-musl":
-      optional: true
-    "@oxc-parser/binding-linux-s390x-gnu":
-      optional: true
-    "@oxc-parser/binding-linux-x64-gnu":
-      optional: true
-    "@oxc-parser/binding-linux-x64-musl":
-      optional: true
-    "@oxc-parser/binding-openharmony-arm64":
-      optional: true
-    "@oxc-parser/binding-wasm32-wasi":
-      optional: true
-    "@oxc-parser/binding-win32-arm64-msvc":
-      optional: true
-    "@oxc-parser/binding-win32-ia32-msvc":
-      optional: true
-    "@oxc-parser/binding-win32-x64-msvc":
-      optional: true
-  checksum: 7fd2af22f41e9749ac69d3c02a9345dc8e093c6a74b698be8474f659e3a938d9f6a70eb9ec7324c7efcda1a7b6833e44ba2f845c1f8affde4c1b7d83eb8e8d21
   languageName: node
   linkType: hard
 
