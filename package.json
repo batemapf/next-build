@@ -60,7 +60,7 @@
     "commander": "^14.0.3",
     "date-fns": "^4.1.0",
     "date-fns-tz": "^3.2.0",
-    "dd-trace": "^5.81.0",
+    "dd-trace": "^5.89.0",
     "debug": "^4.4.3",
     "deepmerge": "^4.2.2",
     "drupal-jsonapi-params": "^3.0.0",
