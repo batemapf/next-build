@@ -1,0 +1,52 @@
+name: Slack GitHub Action Smoke Test
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/content-release-staging.yml'
+      - '.github/workflows/slack-github-action-smoke.yml'
+
+permissions:
+  contents: read
+
+env:
+  SLACK_CHANNEL: C06DSBT7CBW #status-next-build
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-gov-west-1
+
+      - name: Get Slack bot token
+        uses: department-of-veterans-affairs/action-inject-ssm-secrets@latest
+        with:
+          ssm_parameter: /devops/github_actions_slack_bot_user_token
+          env_variable_name: SLACK_BOT_TOKEN
+
+      - name: Send Slack smoke test message
+        id: slack-smoke
+        uses: slackapi/slack-github-action@af78098f536edbc4de71162a307590698245be95 # v3.0.1
+        with:
+          method: chat.postMessage
+          token: ${{ env.SLACK_BOT_TOKEN }}
+          payload: |
+            channel: ${{ env.SLACK_CHANNEL }}
+            attachments:
+              - color: "#1A4480"
+                blocks:
+                  - type: section
+                    text:
+                      type: mrkdwn
+                      text: |
+                        Smoke test for `slackapi/slack-github-action@v3.0.1`
+                        PR #${{ github.event.pull_request.number }}: <${{ github.event.pull_request.html_url }}|${{ github.event.pull_request.title }}>
+
+      - name: Verify Slack response
+        run: test -n "${{ steps.slack-smoke.outputs.ts }}"
