@@ -5,41 +5,16 @@ interface ManageYourHealthLinksProps {
   vamcEhrSystem: VamcEhrSystem
 }
 
-export function isProd() {
-  return process.env.APP_ENV === 'prod'
-}
-
+// All facility page health tool links now point to VA.gov unconditionally.
+// The old pattern conditionally routed Cerner facilities to
+// patientportal.myhealth.va.gov — that is no longer needed.
+// Oracle Health users will see informational banners on the destination
+// tool pages explaining everything is in one place on VA.gov.
 export function ManageYourHealthLinks({
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   vamcEhrSystem,
 }: ManageYourHealthLinksProps) {
-  function getTopTaskUrl(path) {
-    // If cerner, or if cerner-staged in a non-prod environment
-    if (
-      vamcEhrSystem === 'cerner' ||
-      (vamcEhrSystem === 'cerner_staged' && !isProd())
-    ) {
-      if (path === 'refill-track-prescriptions/') {
-        return 'https://patientportal.myhealth.va.gov/pages/medications/current'
-      }
-
-      if (path === 'secure-messaging/') {
-        return 'https://patientportal.myhealth.va.gov/pages/messaging/inbox'
-      }
-
-      if (path === 'schedule-view-va-appointments/') {
-        return 'https://patientportal.myhealth.va.gov/pages/scheduling/upcoming'
-      }
-
-      if (path === 'get-medical-records/') {
-        return 'https://patientportal.myhealth.va.gov/pages/health_record/clinical_documents/open_notes?pagelet=https%3A%2F%2Fportal.myhealth.va.gov%2Fperson%2F1056308125V679416%2Fhealth-record%2Fopen-notes'
-      }
-
-      if (path === 'view-test-and-lab-results/') {
-        return 'https://patientportal.myhealth.va.gov/pages/health_record/results'
-      }
-    }
-
-    // Vista equivalent
+  function getTopTaskUrl(path: string) {
     return `/health-care/${path}`
   }
 

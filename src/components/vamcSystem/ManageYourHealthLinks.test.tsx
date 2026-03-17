@@ -51,7 +51,7 @@ describe('ManageYourHealthLinks', () => {
     expect(icons).toHaveLength(9)
   })
 
-  it('generates correct URLs for Vista system', () => {
+  it('generates /health-care/ URLs for Vista system', () => {
     const { container } = render(
       <ManageYourHealthLinks vamcEhrSystem="vista" />
     )
@@ -65,10 +65,7 @@ describe('ManageYourHealthLinks', () => {
       'Schedule and manage health appointments'
     )
 
-    expect(refillLink).toHaveAttribute(
-      'href',
-      '/health-care/refill-track-prescriptions/'
-    )
+    expect(refillLink).toHaveAttribute('href', '/health-care/refill-track-prescriptions/')
     expect(messagingLink).toHaveAttribute(
       'href',
       '/health-care/secure-messaging/'
@@ -79,7 +76,7 @@ describe('ManageYourHealthLinks', () => {
     )
   })
 
-  it('generates correct URLs for Cerner system in production', () => {
+  it('generates /health-care/ URLs for Cerner system (no longer routes to Oracle Health)', () => {
     process.env.APP_ENV = 'prod'
     const { container } = render(
       <ManageYourHealthLinks vamcEhrSystem="cerner" />
@@ -94,21 +91,18 @@ describe('ManageYourHealthLinks', () => {
       'Schedule and manage health appointments'
     )
 
-    expect(refillLink).toHaveAttribute(
-      'href',
-      'https://patientportal.myhealth.va.gov/pages/medications/current'
-    )
+    expect(refillLink).toHaveAttribute('href', '/health-care/refill-track-prescriptions/')
     expect(messagingLink).toHaveAttribute(
       'href',
-      'https://patientportal.myhealth.va.gov/pages/messaging/inbox'
+      '/health-care/secure-messaging/'
     )
     expect(appointmentsLink).toHaveAttribute(
       'href',
-      'https://patientportal.myhealth.va.gov/pages/scheduling/upcoming'
+      '/health-care/schedule-view-va-appointments/'
     )
   })
 
-  it('generates correct URLs for Cerner staged system in non-production', () => {
+  it('generates /health-care/ URLs for Cerner staged system in non-production', () => {
     process.env.APP_ENV = 'dev'
     const { container } = render(
       <ManageYourHealthLinks vamcEhrSystem="cerner_staged" />
@@ -123,21 +117,18 @@ describe('ManageYourHealthLinks', () => {
       'Schedule and manage health appointments'
     )
 
-    expect(refillLink).toHaveAttribute(
-      'href',
-      'https://patientportal.myhealth.va.gov/pages/medications/current'
-    )
+    expect(refillLink).toHaveAttribute('href', '/health-care/refill-track-prescriptions/')
     expect(messagingLink).toHaveAttribute(
       'href',
-      'https://patientportal.myhealth.va.gov/pages/messaging/inbox'
+      '/health-care/secure-messaging/'
     )
     expect(appointmentsLink).toHaveAttribute(
       'href',
-      'https://patientportal.myhealth.va.gov/pages/scheduling/upcoming'
+      '/health-care/schedule-view-va-appointments/'
     )
   })
 
-  it('generates default URLs for Cerner staged in production', () => {
+  it('generates /health-care/ URLs for Cerner staged in production', () => {
     process.env.APP_ENV = 'prod'
     const { container } = render(
       <ManageYourHealthLinks vamcEhrSystem="cerner_staged" />
@@ -152,10 +143,7 @@ describe('ManageYourHealthLinks', () => {
       'Schedule and manage health appointments'
     )
 
-    expect(refillLink).toHaveAttribute(
-      'href',
-      '/health-care/refill-track-prescriptions/'
-    )
+    expect(refillLink).toHaveAttribute('href', '/health-care/refill-track-prescriptions/')
     expect(messagingLink).toHaveAttribute(
       'href',
       '/health-care/secure-messaging/'
