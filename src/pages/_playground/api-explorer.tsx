@@ -1,10 +1,14 @@
 import * as React from 'react'
 import { useState, useEffect } from 'react'
 import dynamic from 'next/dynamic'
+import { DrupalJsonApiParams } from 'drupal-jsonapi-params'
 import {
   RESOURCE_TYPES,
   PARAGRAPH_RESOURCE_TYPES,
 } from '@/lib/constants/resourceTypes'
+
+const DRUPAL_BASE_URL =
+  process.env.NEXT_PUBLIC_DRUPAL_BASE_URL || 'https://va-gov-cms.ddev.site'
 
 // Dynamically import ReactJson to avoid SSR issues
 const DynamicReactJson = dynamic(
@@ -114,6 +118,39 @@ const serializeIncludes = (includes: string[]): string => {
 
 const deserializeIncludes = (includesString: string): string[] => {
   return includesString ? includesString.split(',').filter(Boolean) : []
+}
+
+/**
+ * Build the actual Drupal JSON:API fetch URL that next-drupal uses,
+ * matching the logic in api/drupal-query.ts and next-drupal's buildEndpoint.
+ */
+function buildDrupalJsonApiUrl(
+  resourceType: string,
+  includes: string[],
+  pageLimit: number,
+  filters: Filter[]
+): string {
+  const params = new DrupalJsonApiParams()
+
+  const trimmedIncludes = includes.filter((i) => i.trim())
+  if (trimmedIncludes.length > 0) {
+    params.addInclude(trimmedIncludes)
+  }
+
+  if (pageLimit) {
+    params.addPageLimit(pageLimit)
+  }
+
+  filters.forEach((filter) => {
+    if (filter.field && filter.operator) {
+      params.addFilter(filter.field, filter.value ?? null, filter.operator)
+    }
+  })
+
+  const path = `/jsonapi/${resourceType.replace('--', '/')}`
+  const queryString = params.getQueryString()
+  const base = DRUPAL_BASE_URL.replace(/\/$/, '')
+  return queryString ? `${base}${path}?${queryString}` : `${base}${path}`
 }
 
 // Helper function to parse URL parameters
@@ -308,6 +345,25 @@ export default function ApiExplorer() {
     }))
   }
 
+  const [copyFeedback, setCopyFeedback] = useState<string | null>(null)
+
+  const copyQueryToClipboard = async () => {
+    const url = buildDrupalJsonApiUrl(
+      queryState.resourceType,
+      queryState.includes,
+      queryState.pageLimit,
+      queryState.filters
+    )
+    try {
+      await navigator.clipboard.writeText(url)
+      setCopyFeedback('Copied!')
+      setTimeout(() => setCopyFeedback(null), 2000)
+    } catch {
+      setCopyFeedback('Failed to copy')
+      setTimeout(() => setCopyFeedback(null), 2000)
+    }
+  }
+
   return (
     <div
       className="vads-u-display--flex"
@@ -499,13 +555,28 @@ export default function ApiExplorer() {
           </div>
         </div>
 
-        <button
-          className="usa-button"
-          onClick={executeQuery}
-          disabled={queryState.loading}
-        >
-          {queryState.loading ? 'Loading...' : 'Execute Query'}
-        </button>
+        <div className="vads-u-display--flex vads-u-align-items--center vads-u-gap--2">
+          <button
+            className="usa-button"
+            onClick={executeQuery}
+            disabled={queryState.loading}
+          >
+            {queryState.loading ? 'Loading...' : 'Execute Query'}
+          </button>
+          <button
+            className="usa-button usa-button-secondary"
+            onClick={copyQueryToClipboard}
+            type="button"
+            title="Copy the Drupal JSON:API fetch URL to clipboard"
+          >
+            Copy Drupal JSON:API URL
+          </button>
+          {copyFeedback && (
+            <span className="vads-u-color--gray vads-u-font-size--sm">
+              {copyFeedback}
+            </span>
+          )}
+        </div>
 
         {queryState.error && (
           <div className="usa-alert usa-alert--error vads-u-margin-y--3">
